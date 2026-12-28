@@ -1,0 +1,12 @@
+const request = require("supertest");
+const app = require("./app");
+
+test("GET /api/health returns ok", async () => {
+  const res = await request(app).get("/api/health");
+  expect(res.statusCode).toBe(200);
+});
+
+test("POST /books without an author returns 400", async () => {
+  const res = await request(app).post("/books").send({ title: "Dune" });
+  expect(res.statusCode).toBe(400);
+});
