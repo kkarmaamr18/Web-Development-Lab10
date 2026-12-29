@@ -1,0 +1,56 @@
+body {
+    font-family: Arial;
+    padding: 20px;
+}
+
+.app-container {
+    max-width: 600px;
+    margin: auto;
+}
+
+.input-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.input-container input {
+    flex: 1;
+    min-width: 100px;
+    padding: 8px;
+}
+
+.book {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #1976d2;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-box {
+    flex: 1;
+    background-color: #eee;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.book-box p {
+    margin: 5px 0;
+}
+
+.delete-button,
+.error {
+    color: #c62828;
+}
