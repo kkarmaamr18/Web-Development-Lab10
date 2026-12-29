@@ -21,3 +21,28 @@ jobs:
         run: docker build -t first-time .
       - name: Frontend build check
         run: docker build -t client ./client
+
+  pages:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: client
+      - run: npm run build -- --base=/Web-Development-Lab10/
+        working-directory: client
+        env:
+          VITE_API_URL: https://server-production-04e6c247.up.railway.app
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: client/dist
+      - uses: actions/deploy-pages@v5
